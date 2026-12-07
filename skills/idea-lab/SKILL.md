@@ -72,9 +72,10 @@ If the product is missing, ask for it in one line and nothing else. Otherwise an
 ٢. [اسم] — [الطريقة] — [سطر واحد] — [المجموع]/٣٠
 ٣. [اسم] — [الطريقة] — [سطر واحد] — [المجموع]/٣٠
 
-«تبي أطوّرها، أجرب طريقة معيّنة، أوريك جدول المقارنة، ولا أكتب لك برومبتات الفيديو؟»
+«تبي أطوّرها، أجرب طريقة معيّنة، أوريك جدول المقارنة، أكتب لك برومبتات الفيديو، ولا أنتجها؟»
 
 ## FOLLOW-UPS
+• «أنتجها» → hand the chosen idea and its brief to the `ad-factory` skill if it is available, starting at its stage 2 (production route). Without it, give a short production plan: route, shot list with seconds, what to render as stills first, and what needs the user's approval.
 • «طوّرها» → the full version: timed shots in seconds, sound design, the exact key frames, and a poster version (one image + a headline of 5 words or fewer).
 • A route's name → three new ideas from that route only.
 • A number (٢ / ٣) → develop that alternative in full.

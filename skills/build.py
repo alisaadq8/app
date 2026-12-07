@@ -39,10 +39,17 @@ def check(folder: Path, meta: dict):
     extra = set(meta) - {"name", "description", "license", "allowed-tools", "metadata", "compatibility"}
     if extra:
         problems.append(f"unexpected frontmatter keys: {sorted(extra)}")
-    for key in ("ar-name", "gemini-description"):
-        if not (meta.get("metadata") or {}).get(key):
+    extra_meta = meta.get("metadata") or {}
+    needed = ("ar-name",) if claude_only(meta) else ("ar-name", "gemini-description")
+    for key in needed:
+        if not extra_meta.get(key):
             problems.append(f"metadata.{key} is missing")
     return problems
+
+
+def claude_only(meta: dict) -> bool:
+    """Skills that drive Claude tools (Higgsfield) have no Gemini version."""
+    return str((meta.get("metadata") or {}).get("claude-only", "")).lower() == "true"
 
 
 def main():
@@ -62,13 +69,17 @@ def main():
                 if f.is_file() and "__pycache__" not in f.parts:
                     z.write(f, f.relative_to(folder.parent))
         extra = meta["metadata"]
-        (DIST / "gemini" / f"{folder.name}.txt").write_text(
-            f"الاسم:\n{extra['ar-name']}\n\n"
-            f"الوصف:\n{extra['gemini-description']}\n\n"
-            f"التعليمات:\n{body}",
-            encoding="utf-8",
-        )
-        print(f"ok   {folder.name}: {len(body.split())} words")
+        gemini_file = DIST / "gemini" / f"{folder.name}.txt"
+        if claude_only(meta):
+            gemini_file.unlink(missing_ok=True)
+        else:
+            gemini_file.write_text(
+                f"الاسم:\n{extra['ar-name']}\n\n"
+                f"الوصف:\n{extra['gemini-description']}\n\n"
+                f"التعليمات:\n{body}",
+                encoding="utf-8",
+            )
+        print(f"ok   {folder.name}: {len(body.split())} words" + (" (Claude only)" if claude_only(meta) else ""))
     sys.exit(1 if failed else 0)
 
 
