@@ -11,3 +11,5 @@
 | date | client | lesson | evidence |
 |---|---|---|---|
 | 2026-12-07 | air-roastery | Research in Arabic and on the brand's own handles before the brief; the slogan («قهوة الناس») was missed by an English-only search and changed the idea's ending | Ali's correction |
+| 2026-12-07 | air-roastery | Strategy before ideas: diagnose the business, then plan the ad as episode 1 of a platform with a package of distinct concepts (Meta Andromeda, TikTok Smart+) | Ali's request; platform sources in market-updates.md |
+| 2026-12-07 | air-roastery | A brand's site can contradict itself ("fluid bed" on Loring drum roasters): check the real machine before filming a process | research cross-check |

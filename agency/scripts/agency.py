@@ -220,6 +220,9 @@ def ledger_count(client, ad) -> int:
 
 
 def cmd_status(args):
+    warning = market_warning()
+    if warning:
+        print(warning)
     ads = all_ads(args.client)
     current = json.loads(ACTIVE.read_text(encoding="utf-8")) if ACTIVE.exists() else {}
     clients = sorted(p.name for p in CLIENTS.iterdir() if p.is_dir()) if CLIENTS.exists() else []
@@ -243,6 +246,25 @@ def cmd_status(args):
     widths = [max(len(str(r[i])) for r in rows + [header]) for i in range(len(header))]
     for row in [header] + rows:
         print("  ".join(str(cell).ljust(widths[i]) for i, cell in enumerate(row)).rstrip())
+
+
+def market_age():
+    """Days since library/market-updates.md was last reviewed, or None when unknown."""
+    path = ROOT / "library" / "market-updates.md"
+    match = re.search(r"Last reviewed: (\d{4}-\d{2}-\d{2})", path.read_text(encoding="utf-8")) if path.exists() else None
+    if not match:
+        return None
+    reviewed = datetime.strptime(match.group(1), "%Y-%m-%d").replace(tzinfo=timezone.utc)
+    return (datetime.now(timezone.utc) - reviewed).days
+
+
+def market_warning():
+    age = market_age()
+    if age is None:
+        return "⚠ library/market-updates.md has no 'Last reviewed' date: refresh it before the next brief"
+    if age > 90:
+        return f"⚠ market updates are {age} days old: search the latest platform changes before the next brief"
+    return ""
 
 
 # ---------- check ----------
@@ -351,6 +373,9 @@ def cmd_check(args):
         if got != expected:
             problems.append(f"credit guard: {tool} gave {got}, expected {expected}")
 
+    warning = market_warning()
+    if warning:
+        notes.append(warning.lstrip("⚠ "))
     for tool in ("ffmpeg", "ffprobe"):
         if not shutil.which(tool):
             notes.append(f"{tool} not found: media_qc.py needs it (install ffmpeg)")

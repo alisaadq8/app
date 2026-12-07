@@ -23,7 +23,7 @@ The goal is a brand bible a creative team can trust. Every line has a source; an
 ## What to capture
 - **Brand:** what it sells, since when, where, the story it tells, its visual identity (colours with hex values, logo files, fonts), its voice and dialect.
 - **Products:** names, what is special about each, prices if public (with date), photos.
-- **Claims:** each claim with its source and status: **verified** (official, provable) or **brand says**. Health, origin, "first/best/only" claims need hard proof.
+- **Claims:** each claim with its source and status: **verified** (official, provable) or **brand says**. Health, origin, "first/best/only" claims need hard proof. Check technical claims against each other and against reality (the machine named vs the process described, origin vs label): a contradiction on the brand's own site is a risk to flag, not a fact to film.
 - **Audience:** who buys, at what moment of their day or life, what they say in reviews and comments (quote them).
 - **Competitors:** 3–5, with what their ads do: format, hook, tone, look, message, frequency. Describe, never copy.
 - **Category conventions:** what every brand in the category shows and says (the shots, the music, the words, the colours). This is the map the creative team will break.
