@@ -10,3 +10,4 @@
 ## Evidence
 | date | client | lesson | evidence |
 |---|---|---|---|
+| 2026-12-07 | air-roastery | Research in Arabic and on the brand's own handles before the brief; the slogan («قهوة الناس») was missed by an English-only search and changed the idea's ending | Ali's correction |

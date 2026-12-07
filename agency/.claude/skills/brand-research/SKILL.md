@@ -7,6 +7,12 @@ description: "Method for researching a client brand before any ad - the brand, p
 
 The goal is a brand bible a creative team can trust. Every line has a source; anything without one is a question for the client.
 
+## Search rules (before any conclusion)
+- Search in **Arabic and English**, with every spelling of the name (Air Roastery · محمصة اير · إير · airroastery). One English search that finds nothing proves nothing.
+- Find the brand's **own channels first** (site, Instagram, Snapchat, X, TikTok, YouTube) and read their bios: the slogan and the key promises usually live there.
+- Never write "the brand has no presence" or "nobody knows it" without at least four searches and a check of the handles.
+- The slogan, the founding story and the brand's own words come before any idea.
+
 ## Where to look (free first)
 1. The brand's own website, product pages, packaging photos Ali sends, menus, price lists.
 2. The brand's social accounts (Instagram, TikTok, Snapchat, X): tone, top posts, comments (what customers praise and complain about, in their words).
