@@ -1,0 +1,24 @@
+{
+  "client": "",
+  "ad": "",
+  "title": "",
+  "mode": "quick",
+  "budget_credits": 0,
+  "spent_credits": 0,
+  "spends": [],
+  "aspect_ratios": ["9:16"],
+  "duration_s": 20,
+  "gates": {
+    "G1": {"status": "pending", "client_required": true, "approvals": []},
+    "G2": {"status": "pending", "client_required": true, "approvals": []},
+    "G3": {"status": "pending", "client_required": true, "approvals": []},
+    "G4": {"status": "pending", "client_required": false, "approvals": []},
+    "G5": {"status": "pending", "client_required": false, "approvals": []},
+    "G6": {"status": "pending", "client_required": false, "approvals": []},
+    "G7": {"status": "pending", "client_required": true, "approvals": []},
+    "G8": {"status": "pending", "client_required": false, "approvals": []}
+  },
+  "versions": [],
+  "created": "",
+  "updated": ""
+}

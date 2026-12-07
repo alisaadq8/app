@@ -1,0 +1,11 @@
+# Client data and spend logs stay private: never commit them to a public repository.
+clients/
+ledger/
+# Local Claude Code settings
+.claude/settings.local.json
+# Media and caches
+*.mp4
+*.mov
+*.wav
+__pycache__/
+.DS_Store
