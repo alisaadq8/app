@@ -9,3 +9,4 @@
 ## Entries
 | date | category | reference | attributes we took | used in (client/ad) | worked? |
 |---|---|---|---|---|---|
+| 2026-12-10 | Web · 3D product site | [CIAO ENERGY launch site (Skaald)](https://www.awwwards.com/sites/ciao-energy-launch-website) | Webflow + Three.js; one interactive 3D object carries the launch; Awwwards Site of the Day + Developer Award | templates/site3d (demo): genre and pacing only, never its design or assets | demo passed browser QC |

@@ -352,7 +352,8 @@ def cmd_check(args):
             problems.append(f".gitignore must contain {needed} (client data stays private)")
 
     for path in ("client/brand-bible.md", "ad/ad.json", "ad/brief.md", "ad/treatment.md", "ad/shotlist.md",
-                 "ad/prompts.md", "ad/qc.md"):
+                 "ad/prompts.md", "ad/qc.md", "site3d/package.json", "site3d/index.html", "site3d/src/config.js",
+                 "site3d/src/main.js", "site3d/.gitignore"):
         if not (TEMPLATES / path).exists():
             problems.append(f"missing template {path}")
 

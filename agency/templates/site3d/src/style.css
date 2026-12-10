@@ -1,0 +1,101 @@
+:root {
+  --accent: #c8894f;
+  --ink: #f3e6d4;
+  --base: #3a2418;
+  --display: "Archivo Black", "Noto Kufi Arabic", Impact, sans-serif;
+  --text: "Noto Kufi Arabic", system-ui, sans-serif;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; margin: 0; }
+html { background: #0b0705; }
+body { font-family: var(--text); color: var(--ink); background: transparent; overflow-x: hidden; transition: color 0.8s; }
+
+#scene { position: fixed; inset: 0; width: 100vw; height: 100vh; display: block; z-index: 0; }
+
+.bar {
+  position: fixed; inset: 0 0 auto 0; z-index: 10; display: flex; align-items: center; gap: 24px;
+  padding: 22px 5vw; pointer-events: none;
+}
+.bar > * { pointer-events: auto; }
+.logo { display: flex; align-items: baseline; gap: 10px; color: var(--ink); text-decoration: none; }
+.logo b { font-family: var(--display); font-weight: 400; font-size: 22px; letter-spacing: 0.06em; }
+.logo span { font-size: 15px; opacity: 0.8; }
+.dots { display: flex; gap: 8px; list-style: none; padding: 0; margin-inline-start: auto; }
+.dots button {
+  font: inherit; font-size: 13px; color: var(--ink); background: transparent; border: 1px solid transparent;
+  border-radius: 999px; padding: 6px 14px; cursor: pointer; opacity: 0.6; transition: all 0.4s;
+}
+.dots button:hover { opacity: 1; }
+.dots button.active { opacity: 1; border-color: var(--accent); color: var(--accent); }
+.counter { font-family: var(--display); font-size: 13px; letter-spacing: 0.12em; opacity: 0.7; }
+.cta {
+  font-weight: 700; color: #120a06; background: var(--accent); text-decoration: none; border-radius: 999px;
+  padding: 10px 22px; transition: background 0.8s, transform 0.3s; display: inline-block;
+}
+.cta:hover { transform: translateY(-2px); }
+.cta.big { font-size: 20px; padding: 16px 40px; margin-top: 28px; }
+
+main { position: relative; z-index: 1; }
+.panel { min-height: 100vh; display: flex; align-items: center; justify-content: flex-start; padding: 120px 7vw 80px; }
+.copy { width: min(460px, 38vw); }
+
+.kicker, .en, .count { font-family: var(--display); letter-spacing: 0.18em; font-size: 13px; opacity: 0.75; }
+h1 { font-weight: 700; font-size: clamp(40px, 4.6vw, 76px); line-height: 1.2; margin: 14px 0 18px; }
+.hero .copy { width: min(620px, 44vw); }
+.name { font-weight: 700; font-size: clamp(64px, 9vw, 150px); line-height: 1.05; color: var(--accent); transition: color 0.8s; }
+.line { font-size: clamp(18px, 1.6vw, 24px); margin-top: 14px; }
+.note { font-size: 14px; opacity: 0.65; margin-top: 10px; }
+.note[dir="ltr"] { text-align: right; }
+.en { margin-top: 10px; }
+.hint { margin-top: 36px; font-size: 14px; opacity: 0.6; animation: nudge 2s ease-in-out infinite; }
+@keyframes nudge { 50% { transform: translateY(8px); } }
+
+/* Copy enters as its panel reaches the middle of the screen. */
+.flavor .copy > *, .order .copy > * { opacity: 0; transform: translateY(30px); transition: opacity 0.8s, transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.flavor.in-view .copy > *, .order.in-view .copy > * { opacity: 1; transform: none; }
+.flavor.in-view .copy > :nth-child(2) { transition-delay: 0.06s; }
+.flavor.in-view .copy > :nth-child(3) { transition-delay: 0.12s; }
+.flavor.in-view .copy > :nth-child(4) { transition-delay: 0.18s; }
+.flavor.in-view .copy > :nth-child(5) { transition-delay: 0.24s; }
+
+.choices { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.choices button {
+  font: inherit; font-size: 16px; color: var(--ink); background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18); border-radius: 999px; padding: 8px 18px; cursor: pointer;
+}
+.choices button:hover { border-color: var(--accent); color: var(--accent); }
+
+.progress { position: fixed; inset: auto 0 0 0; height: 3px; z-index: 10; background: rgba(255, 255, 255, 0.08); }
+.progress span { display: block; height: 100%; background: var(--accent); transform-origin: right; transform: scaleX(0); }
+
+button:focus-visible, a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+/* No WebGL: a calm gradient instead of the scene; the copy still works. */
+.no-webgl #scene { display: none; }
+.no-webgl body { background: radial-gradient(circle at 30% 50%, var(--base), #0b0705 70%); }
+.webgl-note { display: none; }
+.no-webgl .webgl-note {
+  display: block; position: fixed; z-index: 20; inset: auto 5vw 24px 5vw; padding: 14px 18px; border-radius: 14px;
+  background: rgba(0, 0, 0, 0.55); border: 1px solid var(--accent); font-size: 15px; text-align: center;
+}
+.noscript { position: fixed; bottom: 20px; inset-inline: 20px; z-index: 20; text-align: center; }
+
+@media (max-width: 760px) {
+  .bar { padding: 16px 5vw; gap: 12px; }
+  .dots { display: none; }
+  .counter { margin-inline-start: auto; }
+  .panel { align-items: flex-end; padding: 0 7vw 14vh; }
+  .copy, .hero .copy { width: 100%; text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35); }
+  main::before {
+    content: ""; position: fixed; inset: auto 0 0 0; height: 60vh; z-index: -1; pointer-events: none;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.55), transparent);
+  }
+  .en { margin-top: 16px; }
+  .name { font-size: clamp(56px, 18vw, 96px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hint { animation: none; }
+  .flavor .copy > *, .order .copy > * { transition: none; }
+}

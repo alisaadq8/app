@@ -76,5 +76,8 @@ Client feedback goes into the ad's `feedback.md` word for word, dated. `/revise`
 After each delivered ad, ask Ali for the 48-hour and 7-day numbers. The analyst writes `results.md`, adds one line to the brand bible's ad log, and adds cross-client lessons to `library/learnings.md`. Proven prompts go to `library/prompt-patterns.md`, proven looks to `library/looks.md`. This library is the agency's real asset: use it before inventing.
 `library/market-updates.md` holds what changed in platforms and markets, dated and graded. Read it at every G1; when the board warns that it is older than 90 days, refresh it with web searches before the brief.
 
+## Digital service: interactive 3D product sites
+Besides ads, the agency builds scroll-driven 3D product websites. `/site3d` runs it from `templates/site3d/` (a tested Three.js + GSAP + Lenis engine), with the `web3d` skill and `scripts/site_qc.cjs` for browser QC on desktop and phone. Client sites live in `clients/<client>/sites/` (private). Deploying, or publishing a preview others can open, needs Ali's yes like any publishing.
+
 ## Token economy
 Ali's usage is limited. Keep replies short. Don't re-read files you just wrote. Load only the skill you need for the step. Prefer Quick mode unless the ad justifies Full.
